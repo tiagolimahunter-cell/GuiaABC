@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Bairros — Grande ABC Paulista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0b;
+    --cream: #f5f0e8;
+    --gold: #b8965a;
+    --gold-light: #d4b278;
+    --muted: #6b6560;
+    --line: rgba(184,150,90,0.25);
+    --card-bg: #161410;
+    --card-border: rgba(184,150,90,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 0.5px solid var(--line);
+    backdrop-filter: blur(12px);
+    background: rgba(13,13,11,0.85);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.4rem;
+    border: 0.5px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 12rem 5% 6rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 0.5px;
+    background: var(--gold);
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.65);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.9rem 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.25s;
+    align-self: flex-start;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateX(4px); }
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--line);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--ink) 0%, transparent 30%);
+    z-index: 1;
+  }
+  .hero-map-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 40%, rgba(184,150,90,0.08) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(184,150,90,0.06) 39px, rgba(184,150,90,0.06) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(184,150,90,0.06) 39px, rgba(184,150,90,0.06) 40px);
+  }
+  .hero-city-cards {
+    position: absolute;
+    right: 5%; top: 50%; transform: translateY(-50%);
+    z-index: 2;
+    display: flex; flex-direction: column; gap: 1rem;
+    width: 260px;
+  }
+  .city-pin {
+    background: var(--card-bg);
+    border: 0.5px solid var(--card-border);
+    padding: 1rem 1.25rem;
+    cursor: default;
+    animation: floatIn 0.8s ease forwards;
+    opacity: 0;
+  }
+  .city-pin:nth-child(1) { animation-delay: 0.3s; }
+  .city-pin:nth-child(2) { animation-delay: 0.5s; }
+  .city-pin:nth-child(3) { animation-delay: 0.7s; }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .pin-city {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.25rem;
+  }
+  .pin-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; margin-bottom: 0.5rem;
+  }
+  .pin-meta { display: flex; gap: 1rem; }
+  .pin-tag {
+    font-size: 0.65rem; padding: 2px 8px;
+    border: 0.5px solid var(--line);
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* CITIES SECTION */
+  .section { padding: 7rem 5%; }
+  .section-header { margin-bottom: 4rem; }
+  .section-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-eyebrow::before { content: ''; width: 24px; height: 0.5px; background: var(--gold); display: block; }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+  }
+  .section h2 em { font-style: italic; color: var(--gold-light); }
+
+  .cities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--line);
+  }
+  .city-card {
+    padding: 2.5rem 2rem;
+    background: var(--card-bg);
+    border: 0.5px solid transparent;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .city-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .city-card:hover::before { transform: scaleX(1); }
+  .city-card:hover { background: #1a1814; }
+  .city-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700;
+    color: rgba(184,150,90,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .city-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 0.5rem;
+  }
+  .city-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .city-highlights { display: flex; flex-direction: column; gap: 0.5rem; }
+  .highlight {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.8rem; color: rgba(245,240,232,0.7);
+  }
+  .highlight::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--gold); border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* NEIGHBORHOODS */
+  .neighborhoods { padding: 7rem 5%; background: #0a0a08; }
+  .neigh-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+  .filter-tabs { display: flex; gap: 0.5rem; }
+  .ftab {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border: 0.5px solid rgba(184,150,90,0.3);
+    background: transparent; color: rgba(245,240,232,0.5);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .ftab.active, .ftab:hover {
+    border-color: var(--gold); color: var(--gold); background: rgba(184,150,90,0.05);
+  }
+  .neigh-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+  }
+  .neigh-card {
+    background: var(--card-bg);
+    padding: 1.75rem;
+    border: 0.5px solid transparent;
+    transition: all 0.25s;
+    cursor: pointer;
+    display: none;
+  }
+  .neigh-card.visible { display: block; }
+  .neigh-card:hover { background: #1c1a17; border-color: var(--card-border); }
+  .neigh-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+  .neigh-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; margin-bottom: 0.2rem;
+  }
+  .neigh-city-tag {
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); opacity: 0.8;
+  }
+  .neigh-badge {
+    font-size: 0.62rem; padding: 3px 9px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .badge-a { border: 0.5px solid rgba(29,158,117,0.5); color: #5DCAA5; }
+  .badge-m { border: 0.5px solid rgba(186,117,23,0.5); color: #EF9F27; }
+  .neigh-desc {
+    font-size: 0.82rem; color: rgba(245,240,232,0.5);
+    line-height: 1.7; margin-bottom: 1.25rem;
+  }
+  .neigh-bars { display: flex; flex-direction: column; gap: 6px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; }
+  .bar-label { font-size: 0.65rem; width: 80px; color: rgba(245,240,232,0.4); letter-spacing: 0.06em; }
+  .bar-track {
+    flex: 1; height: 2px;
+    background: rgba(255,255,255,0.08);
+  }
+  .bar-fill { height: 100%; transition: width 0.6s ease; }
+
+  /* HOW IT WORKS */
+  .how { padding: 7rem 5%; }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; margin-top: 4rem;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; top: 2.2rem; left: 12.5%; right: 12.5%; height: 0.5px;
+    background: var(--line);
+  }
+  .step { position: relative; }
+  .step-num {
+    width: 44px; height: 44px;
+    border: 0.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold);
+    margin-bottom: 1.25rem;
+    background: var(--ink);
+    position: relative; z-index: 1;
+  }
+  .step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; margin-bottom: 0.5rem;
+  }
+  .step p {
+    font-size: 0.82rem; color: rgba(245,240,232,0.5); line-height: 1.7;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 7rem 5%; background: #0a0a08; }
+  .test-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; margin-top: 4rem;
+  }
+  .test-card {
+    padding: 2rem; background: var(--card-bg);
+  }
+  .test-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem; color: var(--gold);
+    margin-bottom: 1rem; line-height: 1;
+  }
+  .test-text {
+    font-size: 0.88rem; color: rgba(245,240,232,0.65);
+    line-height: 1.8; margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .test-author {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 0.5px solid var(--line);
+  }
+  .test-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(184,150,90,0.15);
+    border: 0.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: var(--gold); font-weight: 500;
+  }
+  .test-name { font-size: 0.82rem; font-weight: 500; }
+  .test-loc { font-size: 0.72rem; color: rgba(245,240,232,0.4); }
+
+  /* CTA */
+  .cta-section {
+    padding: 8rem 5%;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(184,150,90,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--gold-light); }
+  .cta-section p {
+    color: rgba(245,240,232,0.55);
+    font-size: 1rem;
+    max-width: 480px; margin: 0 auto 2.5rem;
+  }
+  .cta-form {
+    display: flex; gap: 0; max-width: 420px; margin: 0 auto;
+  }
+  .cta-form input {
+    flex: 1;
+    padding: 0.85rem 1.25rem;
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(184,150,90,0.3);
+    border-right: none;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .cta-form input::placeholder { color: rgba(245,240,232,0.3); }
+  .cta-form input:focus { border-color: var(--gold); }
+  .cta-form button {
+    padding: 0.85rem 1.5rem;
+    background: var(--gold);
+    color: var(--ink);
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .cta-form button:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 5%;
+    border-top: 0.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold);
+  }
+  .footer-copy {
+    font-size: 0.75rem; color: rgba(245,240,232,0.3);
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.75rem; color: rgba(245,240,232,0.4);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .cities-grid, .steps, .test-grid { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    .neigh-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    nav { padding: 1rem 4%; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ABC Imóveis</div>
+  <div class="nav-links">
+    <a href="#cidades">Cidades</a>
+    <a href="#bairros">Bairros</a>
+    <a href="#como-funciona">Como funciona</a>
+  </div>
+  <a href="#contato" class="nav-cta">Receber guia</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Grande ABC Paulista · 2025</div>
+    <h1>Encontre o bairro <em>ideal</em> para chamar de lar</h1>
+    <p class="hero-sub">Um guia editorial completo com os bairros mais procurados de Santo André, São Bernardo do Campo e São Caetano do Sul — para você decidir com confiança.</p>
+    <a href="#bairros" class="btn-primary">
+      Explorar bairros
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </a>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">14+</span>
+        <span class="stat-label">Bairros mapeados</span>
+      </div>
+      <div>
+        <span class="stat-num">3</span>
+        <span class="stat-label">Cidades do ABC</span>
+      </div>
+      <div>
+        <span class="stat-num">4</span>
+        <span class="stat-label">Indicadores por bairro</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-map-bg"></div>
+    <div class="hero-city-cards">
+      <div class="city-pin">
+        <div class="pin-city">Santo André</div>
+        <div class="pin-name">Campestre</div>
+        <div class="pin-meta">
+          <span class="pin-tag">Alto padrão</span>
+          <span class="pin-tag">Familiar</span>
+        </div>
+      </div>
+      <div class="city-pin">
+        <div class="pin-city">São Bernardo do Campo</div>
+        <div class="pin-name">Rudge Ramos</div>
+        <div class="pin-meta">
+          <span class="pin-tag">Universitário</span>
+          <span class="pin-tag">Lazer</span>
+        </div>
+      </div>
+      <div class="city-pin">
+        <div class="pin-city">São Caetano do Sul</div>
+        <div class="pin-name">Barcelona</div>
+        <div class="pin-meta">
+          <span class="pin-tag">IDH alto</span>
+          <span class="pin-tag">Seguro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<section class="section" id="cidades">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">As três cidades</div>
+    <h2>Cada cidade, <em>uma identidade</em></h2>
+  </div>
+  <div class="cities-grid fade-up">
+    <div class="city-card">
+      <div class="city-num">01</div>
+      <div class="city-name">Santo André</div>
+      <p class="city-desc">A maior cidade do ABC, com forte infraestrutura de transporte, universidades e parques. CPTM conecta ao centro de SP em ~40 min.</p>
+      <div class="city-highlights">
+        <div class="highlight">Linha 10-Turquesa CPTM</div>
+        <div class="highlight">UFABC e polo universitário</div>
+        <div class="highlight">Parque Celso Daniel — 70 mil m²</div>
+        <div class="highlight">Bairro mais procurado: Campestre</div>
+      </div>
+    </div>
+    <div class="city-card">
+      <div class="city-num">02</div>
+      <div class="city-name">São Bernardo do Campo</div>
+      <p class="city-desc">Polo industrial reconvertido em cidade de alta qualidade de vida. Parques extensos, universidades de renome e bairros nobres arborizados.</p>
+      <div class="city-highlights">
+        <div class="highlight">Instituto Mauá de Tecnologia</div>
+        <div class="highlight">Parque Natural Estoril</div>
+        <div class="highlight">Acesso direto à Via Anchieta</div>
+        <div class="highlight">Bairro mais procurado: Rudge Ramos</div>
+      </div>
+    </div>
+    <div class="city-card">
+      <div class="city-num">03</div>
+      <div class="city-name">São Caetano do Sul</div>
+      <p class="city-desc">A menor em área, mas a maior em qualidade de vida. IDH de 0,862, um dos maiores do Brasil — referência em saúde, educação e segurança.</p>
+      <div class="city-highlights">
+        <div class="highlight">IDH 0,862 — top 5 do Brasil</div>
+        <div class="highlight">Menor taxa de criminalidade do estado</div>
+        <div class="highlight">Excelência em educação pública</div>
+        <div class="highlight">Bairro mais procurado: Barcelona</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEIGHBORHOODS -->
+<section class="neighborhoods" id="bairros">
+  <div class="neigh-header">
+    <div>
+      <div class="section-eyebrow fade-up">Os bairros</div>
+      <h2 class="fade-up" style="font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);">Bairros em <em>destaque</em></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="filterNeigh('todos', this)">Todos</button>
+      <button class="ftab" onclick="filterNeigh('santo-andre', this)">Santo André</button>
+      <button class="ftab" onclick="filterNeigh('sbc', this)">SBC</button>
+      <button class="ftab" onclick="filterNeigh('sao-caetano', this)">São Caetano</button>
+    </div>
+  </div>
+
+  <div class="neigh-grid" id="neigh-grid">
+    <!-- cards injected by JS -->
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="como-funciona">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">Metodologia</div>
+    <h2>Como usar <em>este guia</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step fade-up">
+      <div class="step-num">1</div>
+      <h3>Defina seu perfil</h3>
+      <p>Família com filhos, jovem profissional, casal ou investidor — cada perfil tem bairros ideais no ABC.</p>
+    </div>
+    <div class="step fade-up" style="transition-delay:0.1s">
+      <div class="step-num">2</div>
+      <h3>Compare indicadores</h3>
+      <p>Analise segurança, infraestrutura, mobilidade e lazer lado a lado para cada bairro de interesse.</p>
+    </div>
+    <div class="step fade-up" style="transition-delay:0.2s">
+      <div class="step-num">3</div>
+      <h3>Visite com checklist</h3>
+      <p>Use nosso checklist de 12 pontos para não deixar passar nenhum detalhe na visita ao imóvel.</p>
+    </div>
+    <div class="step fade-up" style="transition-delay:0.3s">
+      <div class="step-num">4</div>
+      <h3>Decida com confiança</h3>
+      <p>Com dados e critérios claros, a escolha do seu próximo lar fica muito mais simples e segura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">Quem usou o guia</div>
+    <h2>Histórias de <em>quem encontrou</em></h2>
+  </div>
+  <div class="test-grid fade-up">
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-text">O guia me mostrou que Rudge Ramos era exatamente o que eu precisava. Próximo da Metodista, seguro e com parques para minha filha. Fechamos o apartamento em 3 semanas.</p>
+      <div class="test-author">
+        <div class="test-avatar">CR</div>
+        <div>
+          <div class="test-name">Camila Rodrigues</div>
+          <div class="test-loc">Rudge Ramos, SBC</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-text">Nunca teria pensado em São Caetano do Sul. Depois de comparar o IDH e os indicadores de segurança, não pensei duas vezes. É outra qualidade de vida.</p>
+      <div class="test-author">
+        <div class="test-avatar">FM</div>
+        <div>
+          <div class="test-name">Felipe Mendes</div>
+          <div class="test-loc">Barcelona, São Caetano</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-text">O checklist de visita foi o diferencial. Percebi que o apartamento que eu ia fechar não tinha transporte adequado para chegar à CPTM. Evitei um erro caro.</p>
+      <div class="test-author">
+        <div class="test-avatar">JS</div>
+        <div>
+          <div class="test-name">Juliana Santos</div>
+          <div class="test-loc">Campestre, Santo André</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <h2 class="fade-up">Receba o guia <em>completo</em> em PDF</h2>
+  <p class="fade-up">Com todos os bairros, indicadores, checklist e dicas de valorização — grátis no seu e-mail.</p>
+  <div class="cta-form fade-up">
+    <input type="email" placeholder="seu@email.com">
+    <button onclick="handleCTA()">Enviar</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ABC Imóveis</div>
+  <div class="footer-copy">© 2025 Guia de Bairros — Grande ABC Paulista</div>
+  <div class="footer-links">
+    <a href="#">Privacidade</a>
+    <a href="#">Contato</a>
+    <a href="#">Instagram</a>
+  </div>
+</footer>
+
+<script>
+const bairros = [
+  { nome: "Campestre", cidade: "Santo André", city: "santo-andre", padrao: "a", desc: "Lidera as buscas em Santo André. Tranquilo, seguro e próximo a universidades.", seg: 90, inf: 95, mob: 85, laz: 88 },
+  { nome: "Jardim", cidade: "Santo André", city: "santo-andre", padrao: "a", desc: "O mais valorizado de SA. Parque Celso Daniel, Shopping ABC e vida noturna.", seg: 88, inf: 97, mob: 92, laz: 95 },
+  { nome: "Vila Assunção", cidade: "Santo André", city: "santo-andre", padrao: "a", desc: "Parque Central, Hospital Municipal e ciclovia. Ambiente residencial arborizado.", seg: 92, inf: 90, mob: 80, laz: 92 },
+  { nome: "Vila Bastos", cidade: "Santo André", city: "santo-andre", padrao: "a", desc: "Pequeno e muito valorizado. Próximo ao Parque Celso Daniel e à Prefeitura.", seg: 93, inf: 92, mob: 88, laz: 85 },
+  { nome: "Vila Valparaíso", cidade: "Santo André", city: "santo-andre", padrao: "m", desc: "Acesso fácil à Via Anchieta. Para todos os perfis, com bom comércio e transporte.", seg: 80, inf: 85, mob: 90, laz: 80 },
+  { nome: "Parque das Nações", cidade: "Santo André", city: "santo-andre", padrao: "m", desc: "4º mais populoso de SA. Próximo à UFABC, CPTM e Hospital Bartira.", seg: 75, inf: 85, mob: 95, laz: 78 },
+  { nome: "Rudge Ramos", cidade: "São Bernardo do Campo", city: "sbc", padrao: "a", desc: "Maior bairro de SBC. Polo universitário com Metodista, Mauá e Parque Salvador Arena.", seg: 85, inf: 95, mob: 90, laz: 92 },
+  { nome: "Assunção", cidade: "São Bernardo do Campo", city: "sbc", padrao: "m", desc: "Referência familiar. FEI, SENAI, Clube MESC. Ruas arborizadas e muito tranquilo.", seg: 88, inf: 88, mob: 82, laz: 87 },
+  { nome: "Nova Petrópolis", cidade: "São Bernardo do Campo", city: "sbc", padrao: "a", desc: "Um dos mais nobres de SBC. Ruas com nomes imperiais. Alto padrão.", seg: 87, inf: 90, mob: 82, laz: 83 },
+  { nome: "Baeta Neves", cidade: "São Bernardo do Campo", city: "sbc", padrao: "m", desc: "ETEC, FATEC e Parque da Juventude com esportes radicais. Fácil acesso a Anchieta.", seg: 80, inf: 88, mob: 88, laz: 90 },
+  { nome: "Jardim do Mar", cidade: "São Bernardo do Campo", city: "sbc", padrao: "m", desc: "Bairro moderno perto do Golden Square, Cidade das Crianças e Paço Municipal.", seg: 82, inf: 90, mob: 85, laz: 93 },
+  { nome: "Santa Maria", cidade: "São Caetano do Sul", city: "sao-caetano", padrao: "a", desc: "Residencial e tranquilo em São Caetano do Sul, cidade com IDH 0,862.", seg: 94, inf: 92, mob: 85, laz: 88 },
+  { nome: "Barcelona", cidade: "São Caetano do Sul", city: "sao-caetano", padrao: "a", desc: "Completo e bem servido. SCS é referência nacional em educação e segurança.", seg: 91, inf: 93, mob: 88, laz: 88 },
+];
+
+const colors = { seg: '#5DCAA5', inf: '#378ADD', mob: '#EF9F27', laz: '#B5B0F0' };
+
+function renderNeigh(filter) {
+  const grid = document.getElementById('neigh-grid');
+  grid.innerHTML = bairros.map(b => {
+    const show = filter === 'todos' || b.city === filter;
+    return `<div class="neigh-card ${show ? 'visible' : ''}">
+      <div class="neigh-top">
+        <div>
+          <div class="neigh-name">${b.nome}</div>
+          <div class="neigh-city-tag">${b.cidade}</div>
+        </div>
+        <span class="neigh-badge ${b.padrao === 'a' ? 'badge-a' : 'badge-m'}">${b.padrao === 'a' ? 'Alto padrão' : 'Médio padrão'}</span>
+      </div>
+      <p class="neigh-desc">${b.desc}</p>
+      <div class="neigh-bars">
+        ${[['Segurança', b.seg, colors.seg],['Infra', b.inf, colors.inf],['Mobilidade', b.mob, colors.mob],['Lazer', b.laz, colors.laz]].map(([l,v,c]) =>
+          `<div class="bar-row"><span class="bar-label">${l}</span><div class="bar-track"><div class="bar-fill" style="width:${v}%;background:${c}"></div></div></div>`
+        ).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterNeigh(filter, btn) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderNeigh(filter);
+}
+
+function handleCTA() {
+  const input = document.querySelector('.cta-form input');
+  if (input.value) {
+    input.value = '';
+    input.placeholder = 'Enviado! Verifique seu e-mail.';
+    input.style.borderColor = '#5DCAA5';
+  }
+}
+
+renderNeigh('todos');
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
